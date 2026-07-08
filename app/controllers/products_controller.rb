@@ -11,7 +11,7 @@ class ProductsController < ApplicationController
   end
 
   def create
-    product = Product::CreateService.call(product_params)
+    product = Products::CreateService.call(product_params)
 
     if product.persisted?
       render json: ProductPresenter.new(product).as_json, status: :created
@@ -21,7 +21,7 @@ class ProductsController < ApplicationController
   end
 
   def update
-    product = Product::UpdateService.call(@product, product_params)
+    product = Products::UpdateService.call(@product, product_params)
 
     if product.errors.empty?
       render json: ProductPresenter.new(product).as_json, status: :ok
@@ -31,7 +31,7 @@ class ProductsController < ApplicationController
   end
 
   def destroy
-    Product::DestroyService.call(@product)
+    Products::DestroyService.call(@product)
     head :no_content
   end
 
@@ -42,6 +42,6 @@ class ProductsController < ApplicationController
   end
 
   def product_params
-    params.permit(:name, :price)
+    params.require(:product).permit(:name, :price)
   end
 end

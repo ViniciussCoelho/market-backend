@@ -7,7 +7,7 @@ Rails.application.routes.draw do
 
   get '/cart', to: 'carts#show'
   post '/cart', to: 'cart_items#create'
-  post '/cart/add_item', to: 'cart_items#update'
+  post '/cart/add_item', to: 'carts#add_item'
   delete '/cart/:product_id', to: 'cart_items#destroy'
 
   root "rails/health#show"

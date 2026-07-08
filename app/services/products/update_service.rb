@@ -1,4 +1,4 @@
-module Product
+module Products
   class UpdateService < ApplicationService
     def initialize(product, params)
       @product = product

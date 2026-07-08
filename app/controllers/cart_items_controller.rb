@@ -4,7 +4,7 @@ class CartItemsController < ApplicationController
     
     save_cart_in_session(cart)
     
-    Cart::AddItemService.call(cart, cart_item_params[:product_id], cart_item_params[:quantity])
+    Carts::AddItemService.call(cart, cart_item_params[:product_id], cart_item_params[:quantity])
 
     render json: CartPresenter.new(cart.reload).as_json, status: :created
   end
@@ -12,14 +12,14 @@ class CartItemsController < ApplicationController
   def update
     cart = current_cart
 
-    Cart::ChangeQuantityService.call(cart, cart_item_params[:product_id], cart_item_params[:quantity])
+    Carts::ChangeQuantityService.call(cart, cart_item_params[:product_id], cart_item_params[:quantity])
 
     render json: CartPresenter.new(cart.reload).as_json, status: :ok
   end
 
   def destroy
     cart = current_cart
-    Cart::RemoveItemService.call(cart, params[:product_id])
+    Carts::RemoveItemService.call(cart, params[:product_id])
 
     render json: CartPresenter.new(cart.reload).as_json, status: :ok
   end

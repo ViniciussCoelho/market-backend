@@ -1,4 +1,4 @@
-module Product
+module Products
   class CreateService < ApplicationService
     def initialize(params)
       @params = params

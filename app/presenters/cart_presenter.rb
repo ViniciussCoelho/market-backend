@@ -4,10 +4,12 @@ class CartPresenter
   end
 
   def as_json(*)
+    products = format_products
+
     {
       id: @cart.id,
-      products: format_products,
-      total_price: @cart.total_price.to_f
+      products: products,
+      total_price: products.sum { |product| product[:total_price] }
     }
   end
 

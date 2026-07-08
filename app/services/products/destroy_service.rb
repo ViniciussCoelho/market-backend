@@ -1,4 +1,4 @@
-module Product
+module Products
   class DestroyService < ApplicationService
     def initialize(product)
       @product = product

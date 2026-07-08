@@ -1,4 +1,4 @@
-module Cart
+module Carts
   class RemoveItemService < ApplicationService
     def initialize(cart, product_id)
       @cart = cart
