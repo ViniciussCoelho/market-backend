@@ -165,10 +165,10 @@ docker compose run --rm web bundle exec sidekiq -C config/sidekiq.yml
 O agendamento está em `config/sidekiq.yml`:
 
 ```text
-0 0,12 * * *
+0 * * * *
 ```
 
-Ou seja, o job está configurado para rodar todos os dias à meia-noite e ao meio-dia.
+Ou seja, o job está configurado para rodar de hora em hora.
 
 ## Comandos úteis
 

@@ -10,6 +10,6 @@
 
 :schedule:
   mark_cart_as_abandoned_job:
-    cron: '0 0,12 * * *'
+    cron: '0 * * * *'
     class: 'MarkCartAsAbandonedJob'
     queue: default

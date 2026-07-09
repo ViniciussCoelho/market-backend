@@ -52,6 +52,17 @@ RSpec.describe "/carts", type: :request do
       expect(json_response['products'].first['quantity']).to eq(2)
       expect(json_response['total_price']).to eq(30.0)
     end
+
+    it "returns 422 when quantity is invalid" do
+      expect {
+        post '/cart', params: { product_id: product.id, quantity: -1 }, as: :json
+      }.not_to change(CartItem, :count)
+
+      expect(response).to have_http_status(:unprocessable_entity)
+
+      json_response = JSON.parse(response.body)
+      expect(json_response['errors']).to include('Quantity must be greater than 0')
+    end
   end
 
   describe "POST /cart/add_item" do
@@ -71,6 +82,15 @@ RSpec.describe "/carts", type: :request do
 
       it 'updates the quantity of the existing item in the cart' do
         expect { subject }.to change { cart_item.reload.quantity }.by(2)
+      end
+
+      it 'returns 422 when the quantity update would make the item invalid' do
+        post '/cart/add_item', params: { product_id: product.id, quantity: -2 }, as: :json
+
+        expect(response).to have_http_status(:unprocessable_entity)
+
+        json_response = JSON.parse(response.body)
+        expect(json_response['errors']).to include('Quantity must be greater than 0')
       end
     end
   end
